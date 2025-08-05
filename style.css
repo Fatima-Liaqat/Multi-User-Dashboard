@@ -1,0 +1,417 @@
+/* --- GOOGLE FONTS --- */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+
+/* --- GENERAL STYLES --- */
+body 
+{
+    font-family: 'Roboto', sans-serif;
+    background-color: #f8f9fa;
+    color: #212529;
+    margin: 0;
+    padding: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+h1 
+{
+    font-weight: 700;
+    color: #212529;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+h2 
+{
+    font-weight: 700;
+    color: #212529;
+}
+
+button 
+{
+    font-family: 'Roboto', sans-serif;
+    cursor: pointer;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.25s ease-in-out;
+}
+
+button:hover 
+{
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+button:active 
+{
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+button:disabled 
+{
+    background-color: #e9ecef; 
+    color: #adb5bd;          
+    cursor: default;          
+    transform: none;          
+    box-shadow: none;         
+}
+
+/* --- MAIN CONTAINER & CONTROLS --- */
+.container 
+{
+    width: 100%;
+    max-width: 1300px;
+    background-color: transparent;
+    border-radius: 16px;
+    padding: 20px;
+}
+
+.controls 
+{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+.controls button 
+{
+    background-color:#4e2f32; 
+    color: white;
+}
+
+.controls button:hover 
+{
+    background-color: #6f5964; 
+}
+
+#search-input 
+{
+    width: 320px;
+    padding: 12px 18px;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    font-size: 15px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#search-input:focus 
+{
+    outline: none;
+    border-color: #ffffff;
+    box-shadow: 0 0 0 1px rgba(155, 155, 155, 0.15);
+}
+#search-input:focus::placeholder
+{
+    color: white;
+}
+/* --- USER CARD GRID --- */
+#user-container 
+{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+    align-items: center;
+}
+
+.user-card 
+{
+    background: #ffffff;
+    border: 1px solid #e9ecef;
+    border-radius: 16px;
+    padding: 25px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.user-card:hover 
+{
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+}
+
+.user-card img 
+{
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #000000; 
+    margin-bottom: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.user-card .user-card-details 
+{
+    flex-grow: 1;
+}
+
+.user-card .user-name 
+{
+    font-weight: 700;
+    font-size: 1.25rem;
+    margin-bottom: 5px;
+}
+
+.user-card .user-email 
+{
+    color: #6c757d; 
+    font-size: 1rem;
+    margin-bottom: 20px;
+}
+
+.user-card-actions 
+{
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    margin-top: auto;
+}
+
+.user-card-actions button 
+{
+    flex-grow: 1;
+    background-color: #f1f3f5;
+    color: #212529;
+    padding: 10px;
+}
+
+.user-card-actions button:hover 
+{
+    background-color: #e9ecef;
+}
+
+.user-card-actions button.delete-btn 
+{
+    background-color: #ded7d7;
+    color: #4e2f32;
+}
+
+.user-card-actions button.delete-btn:hover 
+{
+    background-color: #4e2f32; 
+    color: white;
+}
+
+/* --- PAGINATION --- */
+#pagination-controls 
+{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 0;
+    gap: 15px;
+    margin-left: 35vw;
+}
+
+#pagination-controls button 
+{
+    background-color: #a39f9f;
+    color: #ffffff;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+#page-info 
+{
+    font-weight: 500;
+    color: #6c757d;
+    font-size: 1.1rem;
+}
+
+/* --- SPINNER & MODALS --- */
+#spinner-overlay
+{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background-color:rgba(255,255,255,0.7);
+    backdrop-filter:blur(5px);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:1001
+}
+.spinner
+{
+    width:50px;
+    height:50px;
+    border:5px solid rgba(0,0,0,0.1);
+    border-left-color:#867781;
+    border-radius:50%;
+    animation:spin 1s linear infinite;
+}
+@keyframes spin
+{
+    to
+    {
+        transform:rotate(360deg);
+    }
+}
+.modal
+{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background-color:rgba(0,0,0,0.5);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:1000;
+    backdrop-filter:blur(8px);
+}
+.modal-content
+{
+    background:#ffffff;
+    padding:40px;
+    border-radius:16px;
+    box-shadow:0 10px 40px rgba(0,0,0,0.15);
+    width:100%;
+    max-width:450px;
+    text-align:center;
+}
+.modal-content h2
+{
+    margin-top:0;
+    margin-bottom:25px;
+}
+.modal-content input
+{
+    width:calc(100% - 34px);
+    padding:15px 17px;
+    margin-bottom:18px;
+    border:1px solid #e9ecef;
+    border-radius:8px;
+    font-size:15px;
+    text-align:left;
+}
+.modal-content input:focus
+{
+    outline:none;
+    border-color: #ffffff;
+    box-shadow: 0 0 0 1px rgba(155, 155, 155, 0.15);
+}
+.modal-content button
+{
+    margin:10px 5px 0;
+    width:120px;
+}
+.modal-content button.delete-btn
+{
+    background-color:#4e2f32;
+    color:white;
+}
+.modal-content button.delete-btn:hover
+{
+    background-color: #6f5964;
+}
+#form-modal .modal-content button:first-of-type
+{
+    background-color:#4e2f32;
+    color:white;
+}
+#form-modal .modal-content button:first-of-type:hover
+{
+    background-color: #6f5964;
+}
+
+#alert-modal button 
+{
+    background-color: #4e2f32; 
+    color: white;              
+    width: 120px;              
+}
+
+#alert-modal button:hover 
+{
+    background-color:#6f5964; 
+}
+
+/*  MEDIA QUERIES FOR RESPONSIVE DESIGN (Max-width: 768px) */
+@media (max-width: 768px) 
+{
+    body 
+    {
+        padding: 15px; 
+    }
+
+    .container 
+    {
+        padding: 10px; 
+    }
+
+    h1 
+    {
+        font-size: 1.75rem; 
+    }
+
+    .controls 
+    {
+    
+        display: flex;
+        flex-wrap: wrap; 
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .controls button 
+    {
+        flex-shrink: 0;
+    }
+
+    #search-input 
+    {
+        flex-grow: 1;     
+        width: auto;
+        min-width: 150px; 
+    }
+    
+    #user-container 
+    {
+        grid-template-columns: 1fr; 
+        gap: 20px; 
+    }
+
+    #pagination-controls 
+    {
+        margin-left: 20vw !important; 
+        flex-wrap: wrap; 
+        gap: 10px;
+    }
+
+    .modal-content 
+    {
+        width: 90%;      
+        max-width: 400px;
+        padding: 25px;   
+    }
+    
+    .form-actions 
+    {
+        flex-direction: column; 
+        align-items: stretch;   
+    }
+
+    .form-actions button 
+    {
+        width: 100%; 
+    }
+}

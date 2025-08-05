@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <!-- SPINNER -->
+    <div id="spinner-overlay" class="modal">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- MAIN CONTAINER -->
+    <div class="container">
+        <h1>User Management</h1>
+        <div class="controls">
+            <button onclick="openAddModal()">Add User</button>
+            <input type="text" id="search-input" onkeyup="handleSearch()" placeholder="Search by name or email...">
+        </div>
+        <div id="user-container" style="padding-top: 10px; min-height: 580px;"></div>
+        <div id="pagination-controls">
+            <button id="prev-btn" onclick="changePage(-1)">Previous</button>
+            <span id="page-info"></span>
+            <button id="next-btn" onclick="changePage(1)">Next</button>
+        </div>
+    </div>
+
+    <!-- MODALS -->
+    <div class="modal" id="alert-modal"><div class="modal-content"><p id="alert-message"></p><button onclick="closeAlertModal()">OK</button></div></div>
+    <div class="modal" id="delete-confirm-modal"><div class="modal-content"><p id="delete-confirm-message"></p><button onclick="confirmDelete()" class="delete-btn">Yes, Delete</button><button onclick="closeDeleteConfirmModal()">Cancel</button></div></div>
+  
+    <div class="modal" id="form-modal">
+        <div class="modal-content">
+            <h2 id="form-title">Add User</h2>
+            <input type="text" id="first-name" placeholder="First Name" />
+            <input type="text" id="last-name" placeholder="Last Name" />
+            <input type="email" id="email" placeholder="Email" />
+            <input type="text" id="avatar" placeholder="Avatar Image URL" />
+        
+            <div class="form-actions">
+                <button onclick="submitUser()">Submit</button>
+                <button onclick="closeFormModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+  
+  
+  <script src="script.js"></script>
+</body>
+</html>
