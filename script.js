@@ -23,11 +23,12 @@
                 renderPage(1); 
             }
 
-            const [page1Res, page2Res] = await Promise.all
-            ([
-                fetch('https://reqres.in/api/users?page=1'),
-                fetch('https://reqres.in/api/users?page=2')
-            ]);
+            const apiHeaders = { headers: { 'x-api-key': 'reqres-free-v1' } };
+
+        const [page1Res, page2Res] = await Promise.all([
+            fetch('https://reqres.in/api/users?page=1', apiHeaders), // <-- API key added here
+            fetch('https://reqres.in/api/users?page=2', apiHeaders)  // <-- API key added here
+        ]);
             const page1Data = await page1Res.json();
             const page2Data = await page2Res.json();
         
